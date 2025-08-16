@@ -10,7 +10,9 @@ import Plus from 'vue-material-design-icons/Plus.vue';
 import ChevronLeft from 'vue-material-design-icons/ChevronLeft.vue';
 import AccountPlusOutline from 'vue-material-design-icons/AccountPlusOutline.vue';
 import AccountOutline from 'vue-material-design-icons/AccountOutline.vue';
+
 import MenuItem from '@/Components/MenuItem.vue'
+import CreatePostOverlay from '@/Components/CreatePostOverlay.vue'
 
 let showCreatePost = ref(false)
 </script>
@@ -143,8 +145,10 @@ let showCreatePost = ref(false)
                 <img 
                     class="rounded-full w-[30px] cursor-pointer"
                     src="https://tse1.mm.bing.net/th/id/OIP.eTUT6_ZG9aGQ8cACsc7nLQHaFj?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3"
-                >
+                > 
             </Link>   
         </div>
     </div>
+
+    <CreatePostOverlay v-if="showCreatePost" @close="$event => showCreatePost = false" />
 </template>
